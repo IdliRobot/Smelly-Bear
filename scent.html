@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smelly Bear – Find Your Scent</title>
+
+<style>
+  :root {
+    --bg: #f8f5f0;
+    --light: #ffffff;
+    --accent: #c9a27b;
+    --accent-dark: #a07b52;
+    --text: #2b2620;
+    --muted: #7a6f63;
+    --border: #e3d7c8;
+    --radius: 18px;
+    --shadow: 0 18px 40px rgba(0,0,0,0.06);
+    --font: "Segoe UI", system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  header {
+    padding: 24px 50px;
+    background: var(--light);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, #fff, #e3d2c0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  section {
+    padding: 60px 50px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .question {
+    background: var(--light);
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .question h3 {
+    margin-top: 0;
+  }
+
+  .question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #d9b28a, #c49a73);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 30px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+  #result {
+    margin-top: 40px;
+    padding: 30px;
+    background: var(--light);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: none;
+    text-align: center;
+  }
+
+  #result img {
+    width: 260px;
+    border-radius: 16px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">SB</div>
+    <div>
+      <strong>Smelly Bear</strong><br>
+      <small>Find Your Perfect Scent</small>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h1>Find Your Signature Scent</h1>
+  <p class="subtitle">Answer a few quick questions and we’ll match you with the perfect fragrance.</p>
+
+  <form id="quiz">
+
+    <div class="question">
+      <h3>1. What vibe do you want?</h3>
+      <label><input type="radio" name="q1" value="fresh"> Fresh & Clean</label>
+      <label><input type="radio" name="q1" value="sweet"> Sweet & Playful</label>
+      <label><input type="radio" name="q1" value="bold"> Bold & Masculine</label>
+      <label><input type="radio" name="q1" value="dark"> Dark & Mysterious</label>
+    </div>
+
+    <div class="question">
+      <h3>2. Where will you wear it most?</h3>
+      <label><input type="radio" name="q2" value="school"> School / Daily</label>
+      <label><input type="radio" name="q2" value="date"> Dates</label>
+      <label><input type="radio" name="q2" value="events"> Events / Parties</label>
+      <label><input type="radio" name="q2" value="sport"> After Gym</label>
+    </div>
+
+    <div class="question">
+      <h3>3. How strong do you want it?</h3>
+      <label><input type="radio" name="q3" value="light"> Light</label>
+      <label><input type="radio" name="q3" value="medium"> Medium</label>
+      <label><input type="radio" name="q3" value="strong"> Strong</label>
+    </div>
+
+    <div class="question">
+      <h3>4. What season is this for?</h3>
+      <label><input type="radio" name="q4" value="summer"> Summer</label>
+      <label><input type="radio" name="q4" value="winter"> Winter</label>
+      <label><input type="radio" name="q4" value="fall"> Fall</label>
+      <label><input type="radio" name="q4" value="spring"> Spring</label>
+    </div>
+
+    <div class="question">
+      <h3>5. Do you prefer classic or modern scents?</h3>
+      <label><input type="radio" name="q5" value="classic"> Classic</label>
+      <label><input type="radio" name="q5" value="modern"> Modern</label>
+    </div>
+
+    <div class="question">
+      <h3>6. Pick a personality match:</h3>
+      <label><input type="radio" name="q6" value="calm"> Calm & Minimal</label>
+      <label><input type="radio" name="q6" value="energetic"> Energetic & Outgoing</label>
+      <label><input type="radio" name="q6" value="mysterious"> Mysterious & Quiet</label>
+      <label><input type="radio" name="q6" value="romantic"> Romantic & Soft</label>
+    </div>
+
+    <button type="button" class="btn-primary" onclick="calculate()">Get My Scent</button>
+  </form>
+
+  <div id="result"></div>
+</section>
+
+<script>
+function calculate() {
+  const result = document.getElementById("result");
+
+  // Helper to get selected radio value
+  function getAnswer(name) {
+    const selected = document.querySelector(`input[name="${name}"]:checked`);
+    return selected ? selected.value : null;
+  }
+
+  const answers = {
+    q1: getAnswer("q1"),
+    q2: getAnswer("q2"),
+    q3: getAnswer("q3"),
+    q4: getAnswer("q4"),
+    q5: getAnswer("q5"),
+    q6: getAnswer("q6")
+  };
+
+  // Check for missing answers
+  for (let key in answers) {
+    if (!answers[key]) {
+      alert("Please answer all questions.");
+      return;
+    }
+  }
+
+  let pick = "";
+
+  // MATCHING LOGIC
+  if (answers.q1 === "fresh" && answers.q3 !== "strong") pick = "image_4.png";
+  else if (answers.q1 === "bold") pick = "image_2.jpg";
+  else if (answers.q1 === "dark") pick = "image_8.png";
+  else if (answers.q1 === "sweet") pick = "image_14.jpg";
+  else if (answers.q6 === "romantic") pick = "image_13.jpg";
+  else if (answers.q6 === "energetic") pick = "image_6.png";
+  else pick = "image_1.jpg";
+
+  result.style.display = "block";
+  result.innerHTML = `
+    <h2>Your Perfect Match</h2>
+    <p>Based on your answers, this is the fragrance that fits you best.</p>
+    <img src="images/${pick}" alt="Recommended fragrance">
+  `;
+}
+</script>
+
+</body>
+</html>

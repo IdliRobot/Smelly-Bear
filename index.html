@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smelly Bear – Luxury Cologne Subscription</title>
+
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --light: #ffffff;
+      --accent: #c9a27b;
+      --accent-dark: #a07b52;
+      --text: #2b2620;
+      --muted: #7a6f63;
+      --border: #e3d7c8;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(0,0,0,0.06);
+      --font: "Segoe UI", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: var(--light);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+      border-radius: 10px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-dark);
+    }
+
+    .header-btn {
+      background: linear-gradient(135deg, #d9b28a, #c49a73);
+      color: white !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin-left: 24px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .header-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    section {
+      padding: 70px 50px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 44px;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .hero-text span {
+      color: var(--accent-dark);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d9b28a, #c49a73);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .steps,
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .step,
+    .plan {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .step:hover,
+    .plan:hover {
+      transform: scale(1.03);
+    }
+
+    .step h3,
+    .plan h3 {
+      text-transform: uppercase;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .step .big,
+    .plan .price {
+      font-size: 22px;
+      color: var(--accent-dark);
+      margin: 10px 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-item {
+      background: var(--light);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item .info {
+      padding: 14px;
+    }
+
+    .info h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--accent-dark);
+    }
+
+    .info p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .join-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 28px 24px 30px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .join-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      section {
+        padding: 50px 20px;
+      }
+
+      .logo img {
+        height: 45px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      nav a {
+        margin: 8px 10px;
+      }
+
+      .header-btn {
+        margin-left: 10px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Smelly Bear Logo">
+
+      <div>
+        <strong>Smelly Bear</strong><br />
+        <small>Luxury Cologne Subscription</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#how">How It Works</a>
+      <a href="#plans">Plans</a>
+      <a href="#scents">Scents</a>
+      <a href="#join">Join</a>
+      <a href="scent.html" class="header-btn">Explore Scents</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        Luxury scents,
+        <span>no long-term commitment.</span>
+      </h1>
+
+      <p>
+        Smelly Bear delivers premium colognes monthly so you can switch
+        scents anytime without paying full-bottle prices.
+      </p>
+
+      <button
+        class="btn-primary"
+        onclick="document.getElementById('join').scrollIntoView({behavior: 'smooth'})"
+      >
+        Start Your First Month
+      </button>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="images/image_7.png"
+        alt="Tom Ford Neroli Portofino"
+      >
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 class="section-title">How It Works</h2>
+
+    <p class="section-subtitle">
+      Three simple steps to fragrance freedom.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <h3>Step 1</h3>
+
+        <div class="big">Pick your vibe</div>
+
+        Fresh, woody, spicy, or bold — your choice.
+      </div>
+
+      <div class="step">
+        <h3>Step 2</h3>
+
+        <div class="big">We curate scents</div>
+
+        Premium colognes matched to your style.
+      </div>
+
+      <div class="step">
+        <h3>Step 3</h3>
+
+        <div class="big">Switch anytime</div>
+
+        Explore new fragrances monthly — no long-term cost.
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <h2 class="section-title">Choose Your Plan</h2>
+
+    <p class="section-subtitle">
+      Simple, flexible subscriptions for every scent lover.
+    </p>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+
+        <div class="price">$19 / month</div>
+
+        1 curated cologne per month<br />
+        Swap before renewal
+      </div>
+
+      <div class="plan">
+        <h3>Signature</h3>
+
+        <div class="price">$29 / month</div>
+
+        2 rotating colognes per month<br />
+        Priority access to new drops
+      </div>
+
+      <div class="plan">
+        <h3>Collector</h3>
+
+        <div class="price">$44 / month</div>
+
+        3 premium colognes per month<br />
+        Early access & limited editions
+      </div>
+    </div>
+  </section>
+
+  <section id="scents">
+    <h2 class="section-title">Featured Scents</h2>
+
+    <p class="section-subtitle">
+      A curated selection from your uploaded collection.
+    </p>
+
+    <div class="gallery">
+
+      <div class="gallery-item">
+        <img src="images/image_1.jpg" alt="Prada Milano">
+
+        <div class="info">
+          <h4>Prada Milano</h4>
+
+          <p>
+            Emerald elegance with cosmic allure — bold,
+            mysterious, and refined.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_2.jpg" alt="Gucci Flora Gorgeous Magnolia">
+
+        <div class="info">
+          <h4>Gucci Flora Gorgeous Magnolia</h4>
+
+          <p>
+            Soft magnolia blooms wrapped in creamy florals
+            and golden warmth.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_3.jpg" alt="Gucci Flora Gorgeous Gardenia">
+
+        <div class="info">
+          <h4>Gucci Flora Gorgeous Gardenia</h4>
+
+          <p>
+            Delicate gardenia petals meet radiant sweetness
+            for timeless femininity.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_4.png" alt="Miss Dior Collection">
+
+        <div class="info">
+          <h4>Miss Dior Collection</h4>
+
+          <p>
+            Romantic pink hues and floral grace —
+            elegance bottled in every note.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_5.png" alt="Le Labo Thé Noir 29">
+
+        <div class="info">
+          <h4>Le Labo Thé Noir 29</h4>
+
+          <p>
+            Smoky black tea and fig leaves —
+            modern minimalism with soulful depth.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_6.png" alt="Paco Rabanne 1 Million">
+
+        <div class="info">
+          <h4>Paco Rabanne 1 Million</h4>
+
+          <p>
+            Golden confidence — spicy leather and amber
+            radiance for bold charisma.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_16.png" alt="Prada Milano">
+
+        <div class="info">
+          <h4>Prada Milano</h4>
+
+          <p>
+            Emerald elegance beneath Saturn’s glow —
+            green crystals, amber warmth, and red florals
+            evoke cosmic luxury.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_8.png" alt="Tom Ford Black Orchid">
+
+        <div class="info">
+          <h4>Tom Ford Black Orchid</h4>
+
+          <p>
+            Dark floral opulence — sensual,
+            mysterious, and irresistibly luxurious.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_9.png" alt="Jean Paul Gaultier Le Male Elixir">
+
+        <div class="info">
+          <h4>Jean Paul Gaultier Le Male Elixir</h4>
+
+          <p>
+            Warm amber and tonka bean —
+            masculine power with golden allure.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_10.jpg" alt="Tommy Hilfiger Tommy">
+
+        <div class="info">
+          <h4>Tommy Hilfiger Tommy</h4>
+
+          <p>
+            Classic American freshness —
+            crisp citrus and clean woods in harmony.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_11.png" alt="Versace Pour Homme">
+
+        <div class="info">
+          <h4>Versace Pour Homme</h4>
+
+          <p>
+            Refined Mediterranean masculinity —
+            bright, aromatic, and timeless.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_12.png" alt="Acqua di Giò Giorgio Armani">
+
+        <div class="info">
+          <h4>Acqua di Giò Giorgio Armani</h4>
+
+          <p>
+            Oceanic purity — fresh marine notes
+            with understated sophistication.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_13.jpg" alt="Dior Sauvage">
+
+        <div class="info">
+          <h4>Dior Sauvage</h4>
+
+          <p>
+            Wild elegance — crisp bergamot and amber woods
+            for untamed allure.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_14.jpg" alt="Versace Eros">
+
+        <div class="info">
+          <h4>Versace Eros</h4>
+
+          <p>
+            Passionate intensity — mint, vanilla,
+            and cedar ignite magnetic charm.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/image_15.jpg" alt="Jo Malone Basil & Neroli">
+
+        <div class="info">
+          <h4>Jo Malone Basil & Neroli</h4>
+
+          <p>
+            London chic — crisp basil meets neroli
+            for effortless sophistication.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="join">
+    <h2 class="section-title">Join Smelly Bear</h2>
+
+    <p class="section-subtitle">
+      Start with your first month and discover your new signature scent.
+    </p>
+
+    <div class="join-card">
+      <p>
+        Tell us your vibe, and we’ll handle the rest —
+        curated luxury colognes, delivered to your door every month.
+      </p>
+
+      <button class="btn-primary">
+        Get Started
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Smelly Bear.
+    All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
