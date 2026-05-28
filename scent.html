@@ -17,6 +17,18 @@
     --radius: 18px;
     --shadow: 0 18px 40px rgba(0,0,0,0.06);
     --font: "Segoe UI", system-ui, sans-serif;
+    --dark-bg: #1a1a1a;
+    --dark-light: #2d2d2d;
+    --dark-text: #f0f0f0;
+    --dark-muted: #a0a0a0;
+  }
+
+  [data-theme="dark"] {
+    --bg: var(--dark-bg);
+    --light: var(--dark-light);
+    --text: var(--dark-text);
+    --muted: var(--dark-muted);
+    --border: #3d3d3d;
   }
 
   body {
@@ -25,6 +37,7 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
   }
 
   header {
@@ -45,15 +58,28 @@
     gap: 10px;
   }
 
-  .logo-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 20%, #fff, #e3d2c0);
+  .logo img {
+    height: 60px;
+    width: auto;
+    border-radius: 10px;
+  }
+
+  .nav-icons {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-weight: 700;
+    gap: 16px;
+  }
+
+  .nav-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--muted);
+    transition: color 0.3s ease;
+  }
+
+  .nav-icon:hover {
     color: var(--accent-dark);
   }
 
@@ -75,21 +101,41 @@
 
   .question {
     background: var(--light);
-    padding: 20px;
+    padding: 24px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
     margin-bottom: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .question:hover {
+    transform: translateY(-2px);
   }
 
   .question h3 {
     margin-top: 0;
+    margin-bottom: 16px;
+    color: var(--accent-dark);
   }
 
   .question label {
-    display: block;
-    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
     cursor: pointer;
+    padding: 12px 16px;
+    border-radius: 12px;
+    transition: background 0.3s ease;
+  }
+
+  .question label:hover {
+    background: rgba(201, 162, 123, 0.1);
+  }
+
+  .question input[type="radio"] {
+    margin-right: 12px;
+    transform: scale(1.2);
   }
 
   .btn-primary {
@@ -97,30 +143,136 @@
     color: #fff;
     border: none;
     border-radius: 999px;
-    padding: 14px 30px;
-    font-size: 14px;
+    padding: 16px 36px;
+    font-size: 15px;
     text-transform: uppercase;
     letter-spacing: 0.16em;
     cursor: pointer;
-    margin-top: 20px;
+    margin-top: 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
   }
 
   #result {
     margin-top: 40px;
-    padding: 30px;
+    padding: 40px;
     background: var(--light);
     border-radius: var(--radius);
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
     display: none;
     text-align: center;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   #result img {
-    width: 260px;
-    border-radius: 16px;
-    margin-top: 20px;
+    width: 300px;
+    border-radius: 20px;
+    margin-top: 24px;
     box-shadow: var(--shadow);
+  }
+
+  #result h2 {
+    color: var(--accent-dark);
+    margin-bottom: 16px;
+  }
+
+  #result .description {
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  #result .price {
+    font-size: 28px;
+    color: var(--accent-dark);
+    font-weight: bold;
+    margin-bottom: 24px;
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .result-actions button {
+    padding: 12px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+    transition: transform 0.3s ease;
+  }
+
+  .result-actions button:hover {
+    transform: translateY(-2px);
+  }
+
+  .result-actions .add-cart {
+    background: linear-gradient(135deg, #d9b28a, #c49a73);
+    color: white;
+  }
+
+  .result-actions .retake {
+    background: var(--border);
+    color: var(--muted);
+  }
+
+  .progress-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    justify-content: center;
+  }
+
+  .progress-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s ease;
+  }
+
+  .progress-dot.active {
+    background: var(--accent);
+  }
+
+  .progress-dot.completed {
+    background: var(--accent-dark);
+  }
+
+  @media (max-width: 700px) {
+    header {
+      padding: 20px;
+    }
+
+    section {
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    .question {
+      padding: 20px;
+    }
+
+    #result img {
+      width: 100%;
+      max-width: 300px;
+    }
   }
 </style>
 </head>
@@ -129,73 +281,228 @@
 
 <header>
     <div class="logo">
-      <img class = "logo-icon" src="images/logo.png" alt="Smelly Bear Logo">
+      <img src="images/logo.png" alt="Smelly Bear Logo">
 
       <div>
         <strong>Smelly Bear</strong><br />
         <small>Find Your Perfect Scent</small>
       </div>
     </div>
+
+    <div class="nav-icons">
+      <button class="nav-icon" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙</button>
+      <button class="nav-icon" onclick="window.location.href='index.html'" title="Back to Home">🏠</button>
+    </div>
   </header>
 
 <section>
   <h1>Find Your Signature Scent</h1>
-  <p class="subtitle">Answer a few quick questions and we’ll match you with the perfect fragrance.</p>
+  <p class="subtitle">Answer a few quick questions and we'll match you with the perfect fragrance.</p>
+
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+  </div>
 
   <form id="quiz">
 
-    <div class="question">
+    <div class="question" data-question="1">
       <h3>1. What vibe do you want?</h3>
-      <label><input type="radio" name="q1" value="fresh"> Fresh & Clean</label>
-      <label><input type="radio" name="q1" value="sweet"> Sweet & Playful</label>
-      <label><input type="radio" name="q1" value="bold"> Bold & Masculine</label>
-      <label><input type="radio" name="q1" value="dark"> Dark & Mysterious</label>
+      <label><input type="radio" name="q1" value="fresh"> Fresh & Clean - Crisp, light, and refreshing</label>
+      <label><input type="radio" name="q1" value="sweet"> Sweet & Playful - Warm, gourmand, and fun</label>
+      <label><input type="radio" name="q1" value="bold"> Bold & Masculine - Strong, confident, and powerful</label>
+      <label><input type="radio" name="q1" value="dark"> Dark & Mysterious - Intense, seductive, and enigmatic</label>
     </div>
 
-    <div class="question">
+    <div class="question" data-question="2">
       <h3>2. Where will you wear it most?</h3>
-      <label><input type="radio" name="q2" value="school"> School / Daily</label>
-      <label><input type="radio" name="q2" value="date"> Dates</label>
-      <label><input type="radio" name="q2" value="events"> Events / Parties</label>
-      <label><input type="radio" name="q2" value="sport"> After Gym</label>
+      <label><input type="radio" name="q2" value="school"> School / Daily - Everyday casual wear</label>
+      <label><input type="radio" name="q2" value="date"> Dates / Evenings - Romantic occasions</label>
+      <label><input type="radio" name="q2" value="events"> Events / Parties - Special celebrations</label>
+      <label><input type="radio" name="q2" value="sport"> After Gym / Sports - Active lifestyle</label>
     </div>
 
-    <div class="question">
+    <div class="question" data-question="3">
       <h3>3. How strong do you want it?</h3>
-      <label><input type="radio" name="q3" value="light"> Light</label>
-      <label><input type="radio" name="q3" value="medium"> Medium</label>
-      <label><input type="radio" name="q3" value="strong"> Strong</label>
+      <label><input type="radio" name="q3" value="light"> Light - Subtle and intimate</label>
+      <label><input type="radio" name="q3" value="medium"> Medium - Balanced and noticeable</label>
+      <label><input type="radio" name="q3" value="strong"> Strong - Bold and long-lasting</label>
     </div>
 
-    <div class="question">
+    <div class="question" data-question="4">
       <h3>4. What season is this for?</h3>
-      <label><input type="radio" name="q4" value="summer"> Summer</label>
-      <label><input type="radio" name="q4" value="winter"> Winter</label>
-      <label><input type="radio" name="q4" value="fall"> Fall</label>
-      <label><input type="radio" name="q4" value="spring"> Spring</label>
+      <label><input type="radio" name="q4" value="summer"> Summer - Light and breezy</label>
+      <label><input type="radio" name="q4" value="winter"> Winter - Warm and cozy</label>
+      <label><input type="radio" name="q4" value="fall"> Fall - Spicy and sophisticated</label>
+      <label><input type="radio" name="q4" value="spring"> Spring - Floral and fresh</label>
     </div>
 
-    <div class="question">
+    <div class="question" data-question="5">
       <h3>5. Do you prefer classic or modern scents?</h3>
-      <label><input type="radio" name="q5" value="classic"> Classic</label>
-      <label><input type="radio" name="q5" value="modern"> Modern</label>
+      <label><input type="radio" name="q5" value="classic"> Classic - Timeless, traditional fragrances</label>
+      <label><input type="radio" name="q5" value="modern"> Modern - Contemporary, innovative blends</label>
     </div>
 
-    <div class="question">
+    <div class="question" data-question="6">
       <h3>6. Pick a personality match:</h3>
-      <label><input type="radio" name="q6" value="calm"> Calm & Minimal</label>
-      <label><input type="radio" name="q6" value="energetic"> Energetic & Outgoing</label>
-      <label><input type="radio" name="q6" value="mysterious"> Mysterious & Quiet</label>
-      <label><input type="radio" name="q6" value="romantic"> Romantic & Soft</label>
+      <label><input type="radio" name="q6" value="calm"> Calm & Minimal - Understated elegance</label>
+      <label><input type="radio" name="q6" value="energetic"> Energetic & Outgoing - Vibrant and bold</label>
+      <label><input type="radio" name="q6" value="mysterious"> Mysterious & Quiet - Intriguing depth</label>
+      <label><input type="radio" name="q6" value="romantic"> Romantic & Soft - Gentle and affectionate</label>
     </div>
 
-    <button type="button" class="btn-primary" onclick="calculate()">Get My Scent</button>
+    <button type="button" class="btn-primary" onclick="calculate()">Discover My Scent</button>
   </form>
 
   <div id="result"></div>
 </section>
 
 <script>
+// Enhanced fragrance database with detailed profiles
+const fragranceDatabase = [
+  {
+    name: "Jo Malone Basil & Neroli",
+    image: "image_1.jpg",
+    category: "fresh",
+    description: "London chic — crisp basil meets neroli for effortless sophistication.",
+    traits: { vibe: "fresh", occasion: "school", strength: "light", season: "spring", style: "modern", personality: "calm" }
+  },
+  {
+    name: "Versace Eros",
+    image: "image_2.jpg",
+    category: "spicy",
+    description: "Passionate intensity — mint, vanilla, and cedar ignite magnetic charm.",
+    traits: { vibe: "bold", occasion: "events", strength: "strong", season: "winter", style: "modern", personality: "energetic" }
+  },
+  {
+    name: "Dior Sauvage",
+    image: "image_3.jpg",
+    category: "fresh",
+    description: "Wild elegance — crisp bergamot and amber woods for untamed allure.",
+    traits: { vibe: "bold", occasion: "sport", strength: "strong", season: "summer", style: "modern", personality: "energetic" }
+  },
+  {
+    name: "Acqua di Giò",
+    image: "image_4.png",
+    category: "fresh",
+    description: "Oceanic purity — fresh marine notes with understated sophistication.",
+    traits: { vibe: "fresh", occasion: "school", strength: "medium", season: "summer", style: "classic", personality: "calm" }
+  },
+  {
+    name: "Le Labo Thé Noir 29",
+    image: "image_5.png",
+    category: "woody",
+    description: "Smoky black tea and fig leaves — modern minimalism with soulful depth.",
+    traits: { vibe: "dark", occasion: "events", strength: "strong", season: "fall", style: "modern", personality: "mysterious" }
+  },
+  {
+    name: "Tommy Hilfiger",
+    image: "image_6.png",
+    category: "fresh",
+    description: "Classic American freshness — crisp citrus and clean woods in harmony.",
+    traits: { vibe: "fresh", occasion: "school", strength: "light", season: "summer", style: "classic", personality: "calm" }
+  },
+  {
+    name: "Tommy Hilfiger",
+    image: "image_7.png",
+    category: "fresh",
+    description: "Classic American freshness — crisp citrus and clean woods in harmony.",
+    traits: { vibe: "fresh", occasion: "school", strength: "light", season: "summer", style: "classic", personality: "calm" }
+  },
+  {
+    name: "Jean Paul Gaultier Le Male Elixir",
+    image: "image_8.png",
+    category: "spicy",
+    description: "Warm amber and tonka bean — masculine power with golden allure.",
+    traits: { vibe: "bold", occasion: "date", strength: "strong", season: "winter", style: "classic", personality: "energetic" }
+  },
+  {
+    name: "Tom Ford Black Orchid",
+    image: "image_9.png",
+    category: "woody",
+    description: "Dark floral opulence — sensual, mysterious, and irresistibly luxurious.",
+    traits: { vibe: "dark", occasion: "date", strength: "strong", season: "winter", style: "modern", personality: "mysterious" }
+  },
+  {
+    name: "Tom Ford Neroli Portofino",
+    image: "image_10.jpg",
+    category: "fresh",
+    description: "Italian coastal elegance — bright neroli with citrus sophistication.",
+    traits: { vibe: "fresh", occasion: "school", strength: "light", season: "summer", style: "modern", personality: "calm" }
+  },
+  {
+    name: "Paco Rabanne 1 Million",
+    image: "image_11.png",
+    category: "spicy",
+    description: "Golden confidence — spicy leather and amber radiance for bold charisma.",
+    traits: { vibe: "bold", occasion: "events", strength: "strong", season: "winter", style: "modern", personality: "energetic" }
+  },
+  {
+    name: "Le Labo Thé Noir 29",
+    image: "image_12.png",
+    category: "woody",
+    description: "Smoky black tea and fig leaves — modern minimalism with soulful depth.",
+    traits: { vibe: "dark", occasion: "events", strength: "strong", season: "fall", style: "modern", personality: "mysterious" }
+  },
+  {
+    name: "Miss Dior Eau de Parfum",
+    image: "image_13.jpg",
+    category: "floral",
+    description: "Romantic pink hues and floral grace — elegance bottled in every note.",
+    traits: { vibe: "sweet", occasion: "date", strength: "medium", season: "spring", style: "classic", personality: "romantic" }
+  },
+  {
+    name: "Gucci Flora Gorgeous Gardenia",
+    image: "image_14.jpg",
+    category: "floral",
+    description: "Delicate gardenia petals meet radiant sweetness for timeless femininity.",
+    traits: { vibe: "sweet", occasion: "date", strength: "light", season: "spring", style: "classic", personality: "romantic" }
+  },
+  {
+    name: "Gucci Flora Gorgeous Gardenia",
+    image: "image_15.jpg",
+    category: "floral",
+    description: "Delicate gardenia petals meet radiant sweetness for timeless femininity.",
+    traits: { vibe: "sweet", occasion: "date", strength: "light", season: "spring", style: "classic", personality: "romantic" }
+  },
+  {
+    name: "Prada Milano",
+    image: "image_16.png",
+    category: "floral",
+    description: "Emerald elegance with cosmic allure — bold, mysterious, and refined.",
+    traits: { vibe: "dark", occasion: "date", strength: "strong", season: "fall", style: "modern", personality: "mysterious" }
+  }
+];
+
+// Update progress bar as user answers questions
+document.querySelectorAll('input[type="radio"]').forEach(input => {
+  input.addEventListener('change', updateProgress);
+});
+
+function updateProgress() {
+  const answered = new Set();
+  document.querySelectorAll('input[type="radio"]:checked').forEach(input => {
+    answered.add(input.name);
+  });
+  
+  const dots = document.querySelectorAll('.progress-dot');
+  dots.forEach((dot, index) => {
+    if (index < answered.size) {
+      dot.classList.add('completed');
+      dot.classList.remove('active');
+    } else if (index === answered.size) {
+      dot.classList.add('active');
+      dot.classList.remove('completed');
+    } else {
+      dot.classList.remove('active', 'completed');
+    }
+  });
+}
+
 function calculate() {
   const result = document.getElementById("result");
 
@@ -217,28 +524,82 @@ function calculate() {
   // Check for missing answers
   for (let key in answers) {
     if (!answers[key]) {
-      alert("Please answer all questions.");
+      alert("Please answer all questions to get your perfect match.");
       return;
     }
   }
 
-  let pick = "";
+  // Sophisticated matching algorithm
+  let bestMatch = null;
+  let highestScore = 0;
 
-  // MATCHING LOGIC
-  if (answers.q1 === "fresh" && answers.q3 !== "strong") pick = "image_4.png";
-  else if (answers.q1 === "bold") pick = "image_2.jpg";
-  else if (answers.q1 === "dark") pick = "image_8.png";
-  else if (answers.q1 === "sweet") pick = "image_14.jpg";
-  else if (answers.q6 === "romantic") pick = "image_13.jpg";
-  else if (answers.q6 === "energetic") pick = "image_6.png";
-  else pick = "image_1.jpg";
+  fragranceDatabase.forEach(fragrance => {
+    let score = 0;
+    const traits = fragrance.traits;
 
+    // Score each answer match
+    if (traits.vibe === answers.q1) score += 3;
+    if (traits.occasion === answers.q2) score += 2;
+    if (traits.strength === answers.q3) score += 2;
+    if (traits.season === answers.q4) score += 2;
+    if (traits.style === answers.q5) score += 1;
+    if (traits.personality === answers.q6) score += 2;
+
+    // Bonus for category matches
+    if (answers.q1 === 'fresh' && fragrance.category === 'fresh') score += 1;
+    if (answers.q1 === 'bold' && fragrance.category === 'spicy') score += 1;
+    if (answers.q1 === 'sweet' && fragrance.category === 'floral') score += 1;
+    if (answers.q1 === 'dark' && (fragrance.category === 'woody' || fragrance.category === 'floral')) score += 1;
+
+    if (score > highestScore) {
+      highestScore = score;
+      bestMatch = fragrance;
+    }
+  });
+
+  // Display result
   result.style.display = "block";
   result.innerHTML = `
     <h2>Your Perfect Match</h2>
-    <p>Based on your answers, this is the fragrance that fits you best.</p>
-    <img src="images/${pick}" alt="Recommended fragrance">
+    <p class="description">Based on your answers, we found the fragrance that fits you best.</p>
+    <img src="images/${bestMatch.image}" alt="${bestMatch.name}">
+    <h3>${bestMatch.name}</h3>
+    <p class="description">${bestMatch.description}</p>
+    <p style="color:var(--accent-dark);font-weight:bold;margin-bottom:24px;">Included in your subscription</p>
+    <div class="result-actions">
+      <button class="add-cart" onclick="addToCart('${bestMatch.name}', '${bestMatch.image}')">Add to Cart</button>
+      <button class="retake" onclick="retakeQuiz()">Retake Quiz</button>
+      <button class="retake" onclick="window.location.href='index.html'">View All Scents</button>
+    </div>
   `;
+
+  // Scroll to result
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function retakeQuiz() {
+  document.getElementById('quiz').reset();
+  document.getElementById('result').style.display = 'none';
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Cart functionality (shared with main site)
+function addToCart(name, image) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.push({ name, image });
+  localStorage.setItem('cart', JSON.stringify(cart));
+  alert(`${name} added to cart!`);
+}
+
+// Dark mode
+function toggleDarkMode() {
+  const body = document.body;
+  if (body.getAttribute('data-theme') === 'dark') {
+    body.removeAttribute('data-theme');
+  } else {
+    body.setAttribute('data-theme', 'dark');
+  }
 }
 </script>
 

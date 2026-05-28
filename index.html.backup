@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smelly Bear – Luxury Cologne Subscription</title>
+
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --light: #ffffff;
+      --accent: #c9a27b;
+      --accent-dark: #a07b52;
+      --text: #2b2620;
+      --muted: #7a6f63;
+      --border: #e3d7c8;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(0,0,0,0.06);
+      --font: "Segoe UI", system-ui, sans-serif;
+      --dark-bg: #1a1a1a;
+      --dark-light: #2d2d2d;
+      --dark-text: #f0f0f0;
+      --dark-muted: #a0a0a0;
+    }
+
+    [data-theme="dark"] {
+      --bg: var(--dark-bg);
+      --light: var(--dark-light);
+      --text: var(--dark-text);
+      --muted: var(--dark-muted);
+      --border: #3d3d3d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: var(--light);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+      border-radius: 10px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-icon {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      color: var(--muted);
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-icon:hover {
+      color: var(--accent-dark);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--accent);
+      color: white;
+      font-size: 11px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--light);
+      z-index: 1000;
+      padding: 80px 40px;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .mobile-nav.active {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      font-size: 24px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .mobile-nav-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 32px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-dark);
+    }
+
+    .header-btn {
+      background: linear-gradient(135deg, #d9b28a, #c49a73);
+      color: white !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin-left: 24px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .header-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    section {
+      padding: 70px 50px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 44px;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .hero-text span {
+      color: var(--accent-dark);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d9b28a, #c49a73);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .steps,
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .step,
+    .plan {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .step:hover,
+    .plan:hover {
+      transform: scale(1.03);
+    }
+
+    .step h3,
+    .plan h3 {
+      text-transform: uppercase;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .step .big,
+    .plan .price {
+      font-size: 22px;
+      color: var(--accent-dark);
+      margin: 10px 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .search-bar {
+      max-width: 500px;
+      margin: 0 auto 30px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 14px 20px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      font-size: 15px;
+      background: var(--light);
+      color: var(--text);
+      transition: border-color 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: var(--light);
+      border: 2px solid var(--border);
+      padding: 8px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .gallery-item .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .gallery-item .action-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--light);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--muted);
+      transition: all 0.3s ease;
+    }
+
+    .gallery-item .action-btn:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .wishlist-btn.active {
+      background: #e74c3c !important;
+      border-color: #e74c3c !important;
+      color: white !important;
+    }
+
+    .gallery-item {
+      background: var(--light);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item .info {
+      padding: 14px;
+    }
+
+    .info h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--accent-dark);
+    }
+
+    .info p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .join-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 28px 24px 30px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .join-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .footer-section h4 {
+      color: var(--accent-dark);
+      margin-bottom: 15px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-section a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 13px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent-dark);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--light);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--muted);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .testimonial-card .stars {
+      color: #f39c12;
+      margin-bottom: 12px;
+    }
+
+    .testimonial-card p {
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-card .author {
+      font-weight: bold;
+      color: var(--accent-dark);
+    }
+
+    .faq-item {
+      background: var(--light);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .faq-question:hover {
+      background: rgba(201, 162, 123, 0.1);
+    }
+
+    .faq-answer {
+      padding: 0 24px 24px;
+      display: none;
+      color: var(--muted);
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-item.active .faq-question::after {
+      content: "−";
+    }
+
+    .faq-question::after {
+      content: "+";
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      background: var(--light);
+      color: var(--text);
+      font-family: var(--font);
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .newsletter-section {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      text-align: center;
+      padding: 60px 50px;
+      border-radius: var(--radius);
+      margin: 40px 50px;
+    }
+
+    .newsletter-section h2 {
+      margin: 0 0 10px;
+    }
+
+    .newsletter-section p {
+      margin: 0 0 24px;
+      opacity: 0.9;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      font-size: 15px;
+    }
+
+    .newsletter-form button {
+      padding: 14px 28px;
+      background: var(--text);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+
+    .newsletter-form button:hover {
+      transform: scale(1.05);
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 400px;
+      height: 100%;
+      background: var(--light);
+      box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+      z-index: 1001;
+      transition: right 0.3s ease;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .cart-sidebar.active {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-close {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h4 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      color: var(--accent-dark);
+    }
+
+    .cart-item-info p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: #e74c3c;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .cart-total {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .cart-checkout {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      background: linear-gradient(135deg, #d9b28a, #c49a73);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+
+    .cart-checkout:hover {
+      transform: translateY(-2px);
+    }
+
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: none;
+    }
+
+    .cart-overlay.active {
+      display: block;
+    }
+
+    .product-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1002;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .product-modal.active {
+      display: flex;
+    }
+
+    .product-modal-content {
+      background: var(--light);
+      border-radius: var(--radius);
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+    }
+
+    .product-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .product-modal-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .product-modal-body img {
+      width: 100%;
+      border-radius: 16px;
+    }
+
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--light);
+      padding: 20px 50px;
+      box-shadow: 0 -5px 30px rgba(0,0,0,0.1);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cookie-banner.active {
+      display: flex;
+    }
+
+    .cookie-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .cookie-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      border: none;
+    }
+
+    .cookie-btn.accept {
+      background: var(--accent);
+      color: white;
+    }
+
+    .cookie-btn.decline {
+      background: var(--border);
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-modal-body {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-sidebar {
+        width: 100%;
+        right: -100%;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      section {
+        padding: 50px 20px;
+      }
+
+      .logo img {
+        height: 45px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      nav a {
+        margin: 8px 10px;
+      }
+
+      .header-btn {
+        margin-left: 10px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .newsletter-section {
+        margin: 40px 20px;
+        padding: 40px 20px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .cookie-banner {
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Smelly Bear Logo">
+
+      <div>
+        <strong>Smelly Bear</strong><br />
+        <small>Luxury Cologne Subscription</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#how">How It Works</a>
+      <a href="#plans">Plans</a>
+      <a href="#scents">Scents</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="scent.html" class="header-btn">Explore Scents</a>
+    </nav>
+
+    <div class="nav-icons">
+      <button class="nav-icon" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙</button>
+      <button class="nav-icon" onclick="openWishlist()" title="Wishlist">❤️</button>
+      <button class="nav-icon" onclick="openCart()" title="Cart">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+    <a href="#how" onclick="toggleMobileNav()">How It Works</a>
+    <a href="#plans" onclick="toggleMobileNav()">Plans</a>
+    <a href="#scents" onclick="toggleMobileNav()">Scents</a>
+    <a href="#testimonials" onclick="toggleMobileNav()">Reviews</a>
+    <a href="#faq" onclick="toggleMobileNav()">FAQ</a>
+    <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+    <a href="scent.html" onclick="toggleMobileNav()">Explore Scents</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        Luxury scents,
+        <span>no long-term commitment.</span>
+      </h1>
+
+      <p>
+        Smelly Bear delivers premium colognes monthly so you can switch
+        scents anytime without paying full-bottle prices.
+      </p>
+
+      <button
+        class="btn-primary"
+        onclick="document.getElementById('join').scrollIntoView({behavior: 'smooth'})"
+      >
+        Start Your First Month
+      </button>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="images/image_16.png"
+        alt="Featured Fragrance"
+      >
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 class="section-title">How It Works</h2>
+
+    <p class="section-subtitle">
+      Three simple steps to fragrance freedom.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <h3>Step 1</h3>
+
+        <div class="big">Pick your vibe</div>
+
+        Fresh, woody, spicy, or bold — your choice.
+      </div>
+
+      <div class="step">
+        <h3>Step 2</h3>
+
+        <div class="big">We curate scents</div>
+
+        Premium colognes matched to your style.
+      </div>
+
+      <div class="step">
+        <h3>Step 3</h3>
+
+        <div class="big">Switch anytime</div>
+
+        Explore new fragrances monthly — no long-term cost.
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <h2 class="section-title">Choose Your Plan</h2>
+
+    <p class="section-subtitle">
+      Simple, flexible subscriptions for every scent lover.
+    </p>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+
+        <div class="price">$19 / month</div>
+
+        1 curated cologne per month<br />
+        Swap before renewal
+      </div>
+
+      <div class="plan">
+        <h3>Signature</h3>
+
+        <div class="price">$29 / month</div>
+
+        2 rotating colognes per month<br />
+        Priority access to new drops
+      </div>
+
+      <div class="plan">
+        <h3>Collector</h3>
+
+        <div class="price">$44 / month</div>
+
+        3 premium colognes per month<br />
+        Early access & limited editions
+      </div>
+    </div>
+  </section>
+
+  <section id="scents">
+    <h2 class="section-title">Featured Scents</h2>
+
+    <p class="section-subtitle">
+      A curated selection from your uploaded collection.
+    </p>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search fragrances..." onkeyup="filterScents()">
+    </div>
+
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterByCategory('all', this)">All</button>
+      <button class="filter-btn" onclick="filterByCategory('fresh', this)">Fresh</button>
+      <button class="filter-btn" onclick="filterByCategory('woody', this)">Woody</button>
+      <button class="filter-btn" onclick="filterByCategory('spicy', this)">Spicy</button>
+      <button class="filter-btn" onclick="filterByCategory('floral', this)">Floral</button>
+      <button class="filter-btn" onclick="filterByCategory('citrus', this)">Citrus</button>
+    </div>
+
+    <div class="gallery" id="gallery">
+
+      <div class="gallery-item" data-category="floral" data-name="Prada Milano">
+        <img src="images/image_1.jpg" alt="Prada Milano Limited">
+
+        <div class="info">
+          <h4>Prada Milano Limited</h4>
+
+          <p>
+            Emerald elegance with cosmic allure — bold,
+            mysterious, and refined.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Prada Milano', 'image_1.jpg', 29)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Prada Milano', 'image_1.jpg', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Prada Milano', 'image_1.jpg', 'Emerald elegance with cosmic allure — bold, mysterious, and refined.', 29, 'floral')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="floral" data-name="Gucci Flora Gorgeous Magnolia">
+        <img src="images/image_2.jpg" alt="Gucci Flora Gorgeous Magnolia">
+
+        <div class="info">
+          <h4>Gucci Flora Gorgeous Magnolia</h4>
+
+          <p>
+            Soft magnolia blooms wrapped in creamy florals
+            and golden warmth.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Gucci Flora Gorgeous Magnolia', 'image_2.jpg', 35)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Gucci Flora Gorgeous Magnolia', 'image_2.jpg', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Gucci Flora Gorgeous Magnolia', 'image_2.jpg', 'Soft magnolia blooms wrapped in creamy florals and golden warmth.', 35, 'floral')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="floral" data-name="Gucci Flora Gorgeous Gardenia">
+        <img src="images/image_3.jpg" alt="Gucci Flora Gorgeous Gardenia">
+
+        <div class="info">
+          <h4>Gucci Flora Gorgeous Gardenia</h4>
+
+          <p>
+            Delicate gardenia petals meet radiant sweetness
+            for timeless femininity.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Gucci Flora Gorgeous Gardenia', 'image_3.jpg', 35)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Gucci Flora Gorgeous Gardenia', 'image_3.jpg', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Gucci Flora Gorgeous Gardenia', 'image_3.jpg', 'Delicate gardenia petals meet radiant sweetness for timeless femininity.', 35, 'floral')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="floral" data-name="Miss Dior Collection">
+        <img src="images/image_4.png" alt="Miss Dior Collection">
+
+        <div class="info">
+          <h4>Miss Dior Collection</h4>
+
+          <p>
+            Romantic pink hues and floral grace —
+            elegance bottled in every note.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Miss Dior Collection', 'image_4.png', 45)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Miss Dior Collection', 'image_4.png', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Miss Dior Collection', 'image_4.png', 'Romantic pink hues and floral grace — elegance bottled in every note.', 45, 'floral')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="woody" data-name="Le Labo Thé Noir 29">
+        <img src="images/image_5.png" alt="Le Labo Thé Noir 29">
+
+        <div class="info">
+          <h4>Le Labo Thé Noir 29</h4>
+
+          <p>
+            Smoky black tea and fig leaves —
+            modern minimalism with soulful depth.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Le Labo Thé Noir 29', 'image_5.png', 55)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Le Labo Thé Noir 29', 'image_5.png', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Le Labo Thé Noir 29', 'image_5.png', 'Smoky black tea and fig leaves — modern minimalism with soulful depth.', 55, 'woody')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="spicy" data-name="Paco Rabanne 1 Million">
+        <img src="images/image_6.png" alt="Paco Rabanne 1 Million">
+
+        <div class="info">
+          <h4>Paco Rabanne 1 Million</h4>
+
+          <p>
+            Golden confidence — spicy leather and amber
+            radiance for bold charisma.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Paco Rabanne 1 Million', 'image_6.png', 42)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Paco Rabanne 1 Million', 'image_6.png', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Paco Rabanne 1 Million', 'image_6.png', 'Golden confidence — spicy leather and amber radiance for bold charisma.', 42, 'spicy')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="floral" data-name="Prada Milano Limited">
+        <img src="images/image_16.png" alt="Prada Milano Limited">
+
+        <div class="info">
+          <h4>Prada Milano Limited</h4>
+
+          <p>
+            Emerald elegance beneath Saturn’s glow —
+            green crystals, amber warmth, and red florals
+            evoke cosmic luxury.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="woody" data-name="Tom Ford Black Orchid">
+        <img src="images/image_8.png" alt="Tom Ford Black Orchid">
+
+        <div class="info">
+          <h4>Tom Ford Black Orchid</h4>
+
+          <p>
+            Dark floral opulence — sensual,
+            mysterious, and irresistibly luxurious.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Tom Ford Black Orchid', 'image_8.png', 85)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Tom Ford Black Orchid', 'image_8.png', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Tom Ford Black Orchid', 'image_8.png', 'Dark floral opulence — sensual, mysterious, and irresistibly luxurious.', 85, 'woody')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="spicy" data-name="Jean Paul Gaultier Le Male Elixir">
+        <img src="images/image_9.png" alt="Jean Paul Gaultier Le Male Elixir">
+
+        <div class="info">
+          <h4>Jean Paul Gaultier Le Male Elixir</h4>
+
+          <p>
+            Warm amber and tonka bean —
+            masculine power with golden allure.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Jean Paul Gaultier Le Male Elixir', 'image_9.png', 52)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Jean Paul Gaultier Le Male Elixir', 'image_9.png', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Jean Paul Gaultier Le Male Elixir', 'image_9.png', 'Warm amber and tonka bean — masculine power with golden allure.', 52, 'spicy')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="fresh" data-name="Tommy Hilfiger Tommy">
+        <img src="images/image_10.jpg" alt="Tommy Hilfiger Tommy">
+
+        <div class="info">
+          <h4>Tommy Hilfiger Tommy</h4>
+
+          <p>
+            Classic American freshness —
+            crisp citrus and clean woods in harmony.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Tommy Hilfiger Tommy', 'image_10.jpg', 38)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Tommy Hilfiger Tommy', 'image_10.jpg', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Tommy Hilfiger Tommy', 'image_10.jpg', 'Classic American freshness — crisp citrus and clean woods in harmony.', 38, 'fresh')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="fresh" data-name="Versace Pour Homme">
+        <img src="images/image_11.png" alt="Versace Pour Homme">
+
+        <div class="info">
+          <h4>Versace Pour Homme</h4>
+
+          <p>
+            Refined Mediterranean masculinity —
+            bright, aromatic, and timeless.
+          </p>
+
+          <div class="actions">
+            <button class="action-btn" onclick="addToCart('Versace Pour Homme', 'image_11.png', 48)">Add to Cart</button>
+            <button class="action-btn wishlist-btn" onclick="toggleWishlist('Versace Pour Homme', 'image_11.png', this)">❤️</button>
+            <button class="action-btn" onclick="openProductModal('Versace Pour Homme', 'image_11.png', 'Refined Mediterranean masculinity — bright, aromatic, and timeless.', 48, 'fresh')">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="floral" data-name="Prada Milano Limited">
+        <img src="images/image_12.png" alt="Acqua di Giò Giorgio Armani">
+
+        <div class="info">
+          <h4>Acqua di Giò Giorgio Armani</h4>
+
+          <p>
+            Oceanic purity — fresh marine notes
+            with understated sophistication.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="floral" data-name="Prada Milano Limited">
+        <img src="images/image_13.jpg" alt="Dior Sauvage">
+
+        <div class="info">
+          <h4>Dior Sauvage</h4>
+
+          <p>
+            Wild elegance — crisp bergamot and amber woods
+            for untamed allure.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="floral" data-name="Prada Milano Limited">
+        <img src="images/image_14.jpg" alt="Versace Eros">
+
+        <div class="info">
+          <h4>Versace Eros</h4>
+
+          <p>
+            Passionate intensity — mint, vanilla,
+            and cedar ignite magnetic charm.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="floral" data-name="Prada Milano Limited">
+        <img src="images/image_15.jpg" alt="Jo Malone Basil & Neroli">
+
+        <div class="info">
+          <h4>Jo Malone Basil & Neroli</h4>
+
+          <p>
+            London chic — crisp basil meets neroli
+            for effortless sophistication.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="join">
+    <h2 class="section-title">Join Smelly Bear</h2>
+
+    <p class="section-subtitle">
+      Start with your first month and discover your new signature scent.
+    </p>
+
+    <div class="join-card">
+      <p>
+        Tell us your vibe, and we’ll handle the rest —
+        curated luxury colognes, delivered to your door every month.
+      </p>
+
+      <button class="btn-primary">
+        Get Started
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Smelly Bear.
+    All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
